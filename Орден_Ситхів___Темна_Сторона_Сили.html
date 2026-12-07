@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Архів Ордену Ситхів: Кодекс Ситхів, Правило Двох, Легендарні Лорди Темної Сторони та інтерактивна кузня світлових мечів.">
+    <title>ОРДЕН СИТХІВ | Архів Темної Сторони</title>
+    
+    <!-- Підключення Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Підключення шрифтів з підтримкою кирилиці -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Іконки FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#070709',
+                        void: '#0d0d12',
+                        panel: '#121218',
+                        crimson: {
+                            DEFAULT: '#dc143c',
+                            glow: '#ff1e42',
+                            dark: '#7a061c',
+                            muted: '#420712'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Exo 2"', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    boxShadow: {
+                        'sith': '0 0 20px rgba(220, 20, 60, 0.35)',
+                        'sith-lg': '0 0 40px rgba(255, 30, 66, 0.5)',
+                        'sith-inner': 'inset 0 0 20px rgba(220, 20, 60, 0.2)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Базові стилі та кастомні ефекти */
+        body {
+            background-color: #070709;
+            color: #e4e4e7;
+            overflow-x: hidden;
+        }
+
+        /* Кастомний скролбар */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070709;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #420712;
+            border-radius: 4px;
+            border: 1px solid #dc143c;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #dc143c;
+        }
+
+        /* Сітка на фоні */
+        .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(220, 20, 60, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(220, 20, 60, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Анімація світіння тексту */
+        .text-glow {
+            text-shadow: 0 0 15px rgba(255, 30, 66, 0.7), 0 0 30px rgba(220, 20, 60, 0.4);
+        }
+
+        /* Декоративні зрізані кути в стилі sci-fi */
+        .clip-sith {
+            clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+        }
+
+        /* Анімація леза світлового меча */
+        .lightsaber-blade {
+            transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, box-shadow 0.3s ease;
+        }
+        
+        @keyframes pulse-saber {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.18); }
+        }
+        
+        .saber-ignited {
+            animation: pulse-saber 0.15s infinite alternate;
+        }
+
+        /* Ефект скануючої лінії */
+        .scanline {
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(220,20,60,0.03) 50%, rgba(220,20,60,0.03));
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-crimson selection:text-white">
+
+    <!-- Навігаційна панель -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-obsidian/80 backdrop-blur-md border-b border-crimson/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Логотип -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-full bg-crimson/10 border border-crimson flex items-center justify-center group-hover:shadow-sith transition-all">
+                        <!-- Стилізована емблема Ситхів SVG -->
+                        <svg class="w-5 h-5 text-crimson-glow" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2ZM12 6.5L10.5 10.5L6.5 12L10.5 13.5L12 17.5L13.5 13.5L17.5 12L13.5 10.5L12 6.5Z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-black tracking-widest text-lg sm:text-xl text-white group-hover:text-crimson-glow transition-colors">SITH<span class="text-crimson">.ARCHIVE</span></span>
+                        <span class="hidden sm:block text-[10px] font-mono tracking-[0.25em] text-zinc-500 uppercase">Термінал Коррібану</span>
+                    </div>
+                </a>
+
+                <!-- Десктоп меню -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#code" class="text-sm font-display font-semibold tracking-wider text-zinc-300 hover:text-crimson-glow transition-colors uppercase">Кодекс</a>
+                    <a href="#history" class="text-sm font-display font-semibold tracking-wider text-zinc-300 hover:text-crimson-glow transition-colors uppercase">Історія</a>
+                    <a href="#lords" class="text-sm font-display font-semibold tracking-wider text-zinc-300 hover:text-crimson-glow transition-colors uppercase">Лорди Ситхів</a>
+                    <a href="#forge" class="px-4 py-2 rounded-lg bg-crimson/15 border border-crimson text-crimson-glow hover:bg-crimson hover:text-white text-sm font-display font-bold tracking-wider uppercase transition-all shadow-sith">
+                        <i class="fa-solid fa-khanda mr-1.5"></i> Кузня Меча
+                    </a>
+                </div>
+
+                <!-- Кнопка мобільного меню -->
+                <button id="mobile-menu-btn" aria-label="Відкрити меню" class="md:hidden p-2.5 rounded-lg text-zinc-300 hover:text-white hover:bg-crimson/20 border border-crimson/30 transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Мобільне меню -->
+        <div id="mobile-menu" class="hidden md:hidden bg-void border-b border-crimson/30 px-4 pt-2 pb-5 space-y-2">
+            <a href="#code" class="mobile-link block px-3 py-2.5 rounded-lg font-display font-semibold text-zinc-200 hover:bg-crimson/20 hover:text-crimson-glow uppercase tracking-wider">Кодекс Ситхів</a>
+            <a href="#history" class="mobile-link block px-3 py-2.5 rounded-lg font-display font-semibold text-zinc-200 hover:bg-crimson/20 hover:text-crimson-glow uppercase tracking-wider">Правило Двох та Історія</a>
+            <a href="#lords" class="mobile-link block px-3 py-2.5 rounded-lg font-display font-semibold text-zinc-200 hover:bg-crimson/20 hover:text-crimson-glow uppercase tracking-wider">Легендарні Лорди</a>
+            <a href="#forge" class="mobile-link block px-3 py-2.5 rounded-lg font-display font-bold bg-crimson/20 text-crimson-glow border border-crimson/40 uppercase tracking-wider">Кузня Світлового Меча</a>
+        </div>
+    </nav>
+
+    <!-- 1. HERO СЕКЦІЯ -->
+    <header id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Інтерактивний Canvas фон (Зоряне поле + енергія Темної Сторони) -->
+        <canvas id="sithCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+        
+        <!-- Радіальний градієнт затемнення по краях -->
+        <div class="absolute inset-0 bg-gradient-to-b from-obsidian/40 via-transparent to-obsidian pointer-events-none"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(220,20,60,0.12)_0%,rgba(7,7,9,0.92)_75%)] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Декоративний бейдж -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-crimson/10 border border-crimson/40 mb-6 backdrop-blur-sm">
+                <span class="w-2 h-2 rounded-full bg-crimson-glow animate-ping"></span>
+                <span class="font-mono text-xs sm:text-sm tracking-[0.2em] text-crimson-glow uppercase">Доступ дозволено // Рівень: Дарт</span>
+            </div>
+
+            <!-- Головний заголовок -->
+            <h1 class="font-display font-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-white uppercase mb-6 leading-none">
+                ОРДЕН <span class="text-transparent bg-clip-text bg-gradient-to-r from-crimson via-crimson-glow to-red-500 text-glow">СИТХІВ</span>
+            </h1>
+
+            <!-- Підзаголовок -->
+            <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-zinc-300 font-light leading-relaxed mb-10">
+                Відкинь ілюзію спокою джедаїв. Пізнай істинну природу <strong class="text-white font-semibold">Темної Сторони Сили</strong>, де пристрасть народжує міць, а воля розриває будь-які кайдани.
+            </p>
+
+            <!-- Кнопки дій -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#code" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-crimson hover:bg-crimson-glow text-white font-display font-bold tracking-widest uppercase text-sm sm:text-base transition-all shadow-sith hover:shadow-sith-lg flex items-center justify-center gap-3">
+                    <span>Пізнати Кодекс</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </a>
+                <a href="#forge" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-panel/90 hover:bg-crimson/15 text-zinc-200 hover:text-white border border-crimson/40 font-display font-bold tracking-widest uppercase text-sm sm:text-base transition-all flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-fire-flame-curved text-crimson-glow"></i>
+                    <span>Активувати Меч</span>
+                </a>
+            </div>
+
+            <!-- Декоративні гліфи внизу Hero -->
+            <div class="mt-16 pt-8 border-t border-crimson/15 flex flex-wrap justify-center gap-6 sm:gap-12 text-xs font-mono text-zinc-500 uppercase tracking-widest">
+                <span><i class="fa-solid fa-globe text-crimson mr-2"></i>Світ: Коррібан / Екзегол</span>
+                <span><i class="fa-solid fa-scale-balanced text-crimson mr-2"></i>Доктрина: Правило Двох</span>
+                <span><i class="fa-solid fa-bolt text-crimson mr-2"></i>Джерело: Пристрасть та Воля</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. КОДЕКС СИТХІВ (Інтерактивний розбір) -->
+    <section id="code" class="py-20 sm:py-28 relative bg-void border-t border-crimson/20 bg-grid-pattern">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <span class="font-mono text-xs tracking-[0.3em] text-crimson-glow uppercase">Фундамент Філософії</span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl text-white uppercase mt-2 tracking-wide">Кодекс Ситхів</h2>
+                <p class="text-zinc-400 mt-3 max-w-xl mx-auto text-sm sm:text-base">
+                    Натисніть або наведіть на будь-який рядок стародавньої мантри Керно-Вонна, щоб розшифрувати його прихований філософський зміст.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Список рядків Кодексу -->
+                <div class="lg:col-span-7 space-y-3" id="code-lines-container">
+                    <!-- Генерується через JS для максимальної інтерактивності -->
+                </div>
+
+                <!-- Панель тлумачення (Голокрон) -->
+                <div class="lg:col-span-5">
+                    <div class="p-6 sm:p-8 rounded-2xl bg-panel border border-crimson/40 shadow-sith relative overflow-hidden scanline">
+                        <div class="flex items-center justify-between border-b border-crimson/20 pb-4 mb-5">
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-pyramid text-crimson-glow text-lg"></i>
+                                <span class="font-mono text-xs uppercase tracking-widest text-crimson-glow">Розшифровка Голокрону</span>
+                            </div>
+                            <span id="code-step-badge" class="font-mono text-xs px-2.5 py-1 rounded bg-crimson/20 text-white">Рядок 01 / 06</span>
+                        </div>
+
+                        <h3 id="code-detail-title" class="font-display font-bold text-xl sm:text-2xl text-white mb-3">
+                            Спокій — це брехня, є лише пристрасть.
+                        </h3>
+                        
+                        <p id="code-detail-desc" class="text-zinc-300 leading-relaxed text-sm sm:text-base mb-6">
+                            Ситхи вважають, що абсолютний спокій веде до стагнації та ілюзії контролю. Емоції — гнів, прагнення, амбіції — є природним паливом живих істот. Заперечувати пристрасть означає заперечувати саме життя.
+                        </p>
+
+                        <div class="p-4 rounded-xl bg-obsidian/80 border border-zinc-800">
+                            <div class="text-xs font-mono text-zinc-500 uppercase mb-1">Настанова Дарта Бейна:</div>
+                            <p id="code-detail-quote" class="text-xs sm:text-sm italic text-crimson-glow">
+                                «Той, хто боїться власних емоцій, уже став рабом свого страху».
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ПРАВИЛО ДВОХ ТА ІСТОРІЯ ОРДЕНУ -->
+    <section id="history" class="py-20 sm:py-28 relative bg-obsidian border-t border-crimson/20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="font-mono text-xs tracking-[0.3em] text-crimson-glow uppercase">Хроніки Галактики</span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl text-white uppercase mt-2 tracking-wide">Епохи та Правило Двох</h2>
+                <p class="text-zinc-400 mt-3 max-w-2xl mx-auto text-sm sm:text-base">
+                    Від незліченних армій Старої Республіки до таємної тіньової змови, що знищила Орден Джедаїв зсередини.
+                </p>
+            </div>
+
+            <!-- Вкладки епох -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10" role="tablist">
+                <button data-era="old-republic" class="era-tab active px-5 py-3 rounded-xl font-display font-bold text-xs sm:text-sm uppercase tracking-wider transition-all bg-crimson text-white shadow-sith border border-crimson">
+                    I. Стара Республіка
+                </button>
+                <button data-era="rule-of-two" class="era-tab px-5 py-3 rounded-xl font-display font-bold text-xs sm:text-sm uppercase tracking-wider transition-all bg-panel text-zinc-400 hover:text-white border border-crimson/30">
+                    II. Дарт Бейн і Правило Двох
+                </button>
+                <button data-era="empire" class="era-tab px-5 py-3 rounded-xl font-display font-bold text-xs sm:text-sm uppercase tracking-wider transition-all bg-panel text-zinc-400 hover:text-white border border-crimson/30">
+                    III. Галактична Імперія
+                </button>
+            </div>
+
+            <!-- Контент обраної епохи -->
+            <div id="era-content-box" class="rounded-2xl bg-panel border border-crimson/30 p-6 sm:p-10 shadow-sith-inner transition-all">
+                <!-- Заповнюється динамічно через JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ЛЕГЕНДАРНІ ЛОРДИ СИТХІВ -->
+    <section id="lords" class="py-20 sm:py-28 relative bg-void border-t border-crimson/20 bg-grid-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="font-mono text-xs tracking-[0.3em] text-crimson-glow uppercase">Зал Слави Темної Сторони</span>
+                    <h2 class="font-display font-black text-3xl sm:text-5xl text-white uppercase mt-2 tracking-wide">Легендарні Лорди</h2>
+                </div>
+
+                <!-- Фільтр за епохою -->
+                <div class="flex flex-wrap gap-2">
+                    <button data-filter="all" class="lord-filter active px-4 py-2 rounded-lg text-xs font-mono uppercase bg-crimson text-white border border-crimson transition-all">Усі Лорди</button>
+                    <button data-filter="legends" class="lord-filter px-4 py-2 rounded-lg text-xs font-mono uppercase bg-panel text-zinc-400 hover:text-white border border-zinc-800 transition-all">Стара Ера</button>
+                    <button data-filter="skywalker" class="lord-filter px-4 py-2 rounded-lg text-xs font-mono uppercase bg-panel text-zinc-400 hover:text-white border border-zinc-800 transition-all">Ера Імперії</button>
+                </div>
+            </div>
+
+            <!-- Сітка карток Лордів -->
+            <div id="lords-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Картки генеруються через JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальне вікно детального досьє Лорда Ситхів -->
+    <div id="lord-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="relative w-full max-w-2xl rounded-2xl bg-panel border border-crimson shadow-sith-lg p-6 sm:p-8 overflow-y-auto max-h-[90vh]">
+            <button id="close-modal-btn" aria-label="Закрити досьє" class="absolute top-4 right-4 w-10 h-10 rounded-xl bg-obsidian border border-crimson/40 text-zinc-400 hover:text-white hover:bg-crimson transition-all flex items-center justify-center">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div id="modal-body">
+                <!-- Деталі лорда підставляються сюди -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. ІНТЕРАКТИВНА КУЗНЯ СВІТЛОВОГО МЕЧА СИТХА -->
+    <section id="forge" class="py-20 sm:py-28 relative bg-obsidian border-t border-crimson/20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="font-mono text-xs tracking-[0.3em] text-crimson-glow uppercase">Інтерактивна Симуляція</span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl text-white uppercase mt-2 tracking-wide">Кузня Клинка Ситха</h2>
+                <p class="text-zinc-400 mt-3 max-w-xl mx-auto text-sm sm:text-base">
+                    Обери тип кристала, змусь його «кровоточити» силою своєї люті та активуй світловий меч.
+                </p>
+            </div>
+
+            <div class="rounded-2xl bg-panel border border-crimson/40 p-6 sm:p-10 shadow-sith">
+                <!-- Візуалізація світлового меча -->
+                <div class="bg-obsidian rounded-xl p-6 sm:p-10 border border-zinc-800/90 mb-8 relative overflow-hidden">
+                    <div class="text-xs font-mono text-zinc-500 uppercase tracking-widest mb-6 flex justify-between items-center">
+                        <span>Статус емітера: <strong id="saber-status-text" class="text-zinc-400">ВИМКНЕНО</strong></span>
+                        <span id="crystal-freq-badge" class="text-crimson-glow">Частота: 0.0 ТГц</span>
+                    </div>
+
+                    <!-- Конструкція руків'я + леза -->
+                    <div class="flex items-center h-16 sm:h-20 relative">
+                        <!-- Руків'я меча (Детальний SVG) -->
+                        <div class="w-36 sm:w-48 h-10 sm:h-12 shrink-0 relative z-10 flex items-center">
+                            <svg viewBox="0 0 200 48" class="w-full h-full drop-shadow-lg">
+                                <!-- Основа руків'я -->
+                                <rect x="5" y="10" width="165" height="28" rx="4" fill="#27272a" stroke="#52525b" stroke-width="2"/>
+                                <!-- Чорні ребра хвату -->
+                                <rect x="20" y="8" width="10" height="32" rx="1" fill="#09090b"/>
+                                <rect x="38" y="8" width="10" height="32" rx="1" fill="#09090b"/>
+                                <rect x="56" y="8" width="10" height="32" rx="1" fill="#09090b"/>
+                                <rect x="74" y="8" width="10" height="32" rx="1" fill="#09090b"/>
+                                <!-- Кнопка активації -->
+                                <rect x="105" y="5" width="22" height="6" rx="2" fill="#dc143c"/>
+                                <!-- Емітер (гарда ситхів) -->
+                                <path d="M165 6 L195 2 L195 46 L165 42 Z" fill="#3f3f46" stroke="#71717a" stroke-width="1.5"/>
+                                <rect x="188" y="8" width="8" height="32" fill="#dc143c"/>
+                            </svg>
+                        </div>
+
+                        <!-- Енергетичне лезо -->
+                        <div class="flex-1 h-6 sm:h-7 flex items-center -ml-1">
+                            <div id="saber-blade" style="width: 0%;" class="lightsaber-blade h-full rounded-r-full bg-white relative"></div>
+                        </div>
+                    </div>
+
+                    <!-- Візуалізатор звукових хвиль Сили -->
+                    <div class="mt-6 pt-4 border-t border-zinc-900 flex items-end justify-center gap-1.5 h-10" id="wave-visualizer">
+                        <!-- Смужки хвиль генеруються JS -->
+                    </div>
+                </div>
+
+                <!-- Панель керування кристалом та активацією -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                    <button data-crystal="bleeding" class="crystal-btn active p-4 rounded-xl bg-crimson/15 border-2 border-crimson text-left transition-all">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-display font-bold text-white text-sm sm:text-base">Кровоточивий Кайбер</span>
+                            <span class="w-3 h-3 rounded-full bg-crimson-glow shadow-sith"></span>
+                        </div>
+                        <p class="text-xs text-zinc-400">Осквернений болем кристал джедая. Класичний багряний колір та бездоганний баланс.</p>
+                    </button>
+
+                    <button data-crystal="synthetic" class="crystal-btn p-4 rounded-xl bg-obsidian border border-zinc-800 hover:border-crimson/50 text-left transition-all">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-display font-bold text-white text-sm sm:text-base">Синтетичний Кристал</span>
+                            <span class="w-3 h-3 rounded-full bg-red-600"></span>
+                        </div>
+                        <p class="text-xs text-zinc-400">Вирощений у печі ситхів. Надпотужний плазмовий розряд, здатний пробити захист ворога.</p>
+                    </button>
+
+                    <button data-crystal="unstable" class="crystal-btn p-4 rounded-xl bg-obsidian border border-zinc-800 hover:border-crimson/50 text-left transition-all">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-display font-bold text-white text-sm sm:text-base">Тріснутий Кристал</span>
+                            <span class="w-3 h-3 rounded-full bg-orange-600"></span>
+                        </div>
+                        <p class="text-xs text-zinc-400">Нестабільний вогняно-багряний клинок з викидами іскор та агресивним гулом.</p>
+                    </button>
+                </div>
+
+                <!-- Характеристики клинка та головна кнопка -->
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-6 pt-4 border-t border-zinc-800">
+                    <div class="grid grid-cols-3 gap-4 w-full sm:w-auto text-center sm:text-left">
+                        <div>
+                            <div class="text-[11px] font-mono text-zinc-500 uppercase">Агресія</div>
+                            <div id="stat-aggression" class="font-display font-bold text-lg text-crimson-glow">92%</div>
+                        </div>
+                        <div>
+                            <div class="text-[11px] font-mono text-zinc-500 uppercase">Стабільність</div>
+                            <div id="stat-stability" class="font-display font-bold text-lg text-white">98%</div>
+                        </div>
+                        <div>
+                            <div class="text-[11px] font-mono text-zinc-500 uppercase">Температура</div>
+                            <div id="stat-temp" class="font-display font-bold text-lg text-white">24 000 K</div>
+                        </div>
+                    </div>
+
+                    <button id="ignite-btn" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-crimson hover:bg-crimson-glow text-white font-display font-black tracking-widest uppercase transition-all shadow-sith hover:shadow-sith-lg flex items-center justify-center gap-3 cursor-pointer">
+                        <i class="fa-solid fa-power-off"></i>
+                        <span id="ignite-btn-text">Активувати Меч</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FOOTER (Термінал Імперії / Ситхів) -->
+    <footer class="bg-void border-t border-crimson/30 py-12 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-crimson/20 border border-crimson flex items-center justify-center text-crimson-glow">
+                        <i class="fa-solid fa-terminal text-sm"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-white tracking-wider uppercase text-sm">Архів Ордену Ситхів // Holonet v.66</div>
+                        <div class="font-mono text-xs text-zinc-500">«Через перемогу мої кайдани порвані. Сила звільнить мене.»</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 text-xs font-mono text-zinc-400">
+                    <span class="px-3 py-1.5 rounded bg-panel border border-zinc-800">
+                        <i class="fa-brands fa-github text-crimson-glow mr-1.5"></i>GitHub Pages Ready
+                    </span>
+                    <a href="#hero" class="px-3 py-1.5 rounded bg-crimson/15 hover:bg-crimson text-crimson-glow hover:text-white border border-crimson/40 transition-all">
+                        Нагору <i class="fa-solid fa-arrow-up ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT ЛОГІКА -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // ==========================================
+            // 1. CANVAS АНІМАЦІЯ ЗОРЯНОГО ПОЛЯ ТА ЧАСТИНОК СИЛИ
+            // ==========================================
+            const canvas = document.getElementById('sithCanvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let width, height;
+
+            function resizeCanvas() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class Particle {
+                constructor() {
+                    this.reset();
+                }
+                reset() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.size = Math.random() * 2 + 0.5;
+                    this.speedY = -(Math.random() * 0.4 + 0.1);
+                    this.speedX = (Math.random() - 0.5) * 0.2;
+                    this.isCrimson = Math.random() > 0.65;
+                    this.alpha = Math.random() * 0.7 + 0.2;
+                }
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX;
+                    if (this.y < 0 || this.x < 0 || this.x > width) {
+                        this.reset();
+                        this.y = height;
+                    }
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = this.isCrimson 
+                        ? `rgba(255, 30, 66, ${this.alpha})` 
+                        : `rgba(220, 220, 230, ${this.alpha * 0.5})`;
+                    ctx.fill();
+                }
+            }
+
+            const particleCount = Math.min(90, Math.floor(window.innerWidth / 15));
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+
+            function animateCanvas() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                requestAnimationFrame(animateCanvas);
+            }
+            animateCanvas();
+
+            // ==========================================
+            // 2. МОБІЛЬНЕ МЕНЮ
+            // ==========================================
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // ==========================================
+            // 3. ІНТЕРАКТИВНИЙ КОДЕКС СИТХІВ
+            // ==========================================
+            const sithCodeData = [
+                {
+                    line: "Спокій — це брехня, є лише пристрасть.",
+                    meaning: "Ситхи вважають, що абсолютний спокій веде до стагнації та ілюзії контролю. Емоції — гнів, прагнення, амбіції — є природним паливом живих істот. Заперечувати пристрасть означає заперечувати саме життя.",
+                    quote: "«Той, хто боїться власних емоцій, уже став рабом свого страху»."
+                },
+                {
+                    line: "Через пристрасть я здобуваю силу.",
+                    meaning: "Пристрасть — це не сліпа лють, а концентрована воля, спрямована на досягнення мети. Коли ситх приймає свої бажання, він відкриває шлюзи для нескінченного потоку Темної Сторони.",
+                    quote: "«Пристрасть розпалює вогонь у крові, перетворюючи слабкого на непереможного»."
+                },
+                {
+                    line: "Через силу я здобуваю могутність.",
+                    meaning: "Сила — це здатність впливати на світ і підкоряти обставини. Без могутності будь-які ідеали залишаються лише порожніми мріями, приреченими на поразку перед тими, хто готовий діяти.",
+                    quote: "«Могутність не дарують. Її виривають у всесвіту власноруч»."
+                },
+                {
+                    line: "Через могутність я здобуваю перемогу.",
+                    meaning: "Кінцевий критерій істини для ситха — перемога. Вона доводить перевагу твоєї філософії, твоєї підготовки та твоєї волі над волею супротивника.",
+                    quote: "«У галактиці існує лише один закон: виживає і править найсильніший»."
+                },
+                {
+                    line: "Через перемогу мої кайдани порвані.",
+                    meaning: "Кайдани — це обмеження суспільства, догми джедаїв, страх смерті та власні слабкості. Лише здобувши остаточну перемогу над ворогами і самим собою, ситх стає справді вільним.",
+                    quote: "«Кожен тріумф розбиває ще одну ланку в ланцюгу, що сковує твій дух»."
+                },
+                {
+                    line: "Сила звільнить мене.",
+                    meaning: "Найвища мета Ордену Ситхів — абсолютна свобода особистості, яка сама визначає свою долю та переписує закони реальності за власним задумом.",
+                    quote: "«Я — володар власної долі. Я — втілення Темної Сторони»."
+                }
+            ];
+
+            const codeContainer = document.getElementById('code-lines-container');
+            const detailTitle = document.getElementById('code-detail-title');
+            const detailDesc = document.getElementById('code-detail-desc');
+            const detailQuote = document.getElementById('code-detail-quote');
+            const stepBadge = document.getElementById('code-step-badge');
+
+            function selectCodeLine(index) {
+                const item = sithCodeData[index];
+                detailTitle.textContent = item.line;
+                detailDesc.textContent = item.meaning;
+                detailQuote.textContent = item.quote;
+                stepBadge.textContent = `Рядок 0${index + 1} / 06`;
+
+                document.querySelectorAll('.code-line-btn').forEach((btn, idx) => {
+                    if (idx === index) {
+                        btn.classList.add('bg-crimson/20', 'border-crimson', 'text-white', 'shadow-sith');
+                        btn.classList.remove('bg-panel', 'border-zinc-800', 'text-zinc-300');
+                    } else {
+                        btn.classList.remove('bg-crimson/20', 'border-crimson', 'text-white', 'shadow-sith');
+                        btn.classList.add('bg-panel', 'border-zinc-800', 'text-zinc-300');
+                    }
+                });
+            }
+
+            sithCodeData.forEach((item, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `code-line-btn w-full text-left p-4 sm:p-5 rounded-xl border transition-all flex items-center justify-between gap-4 cursor-pointer ${idx === 0 ? 'bg-crimson/20 border-crimson text-white shadow-sith' : 'bg-panel border-zinc-800 text-zinc-300 hover:border-crimson/50'}`;
+                btn.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono text-xs text-crimson-glow font-bold">0${idx + 1}</span>
+                        <span class="font-display font-bold text-base sm:text-lg">${item.line}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs text-crimson-glow"></i>
+                `;
+                btn.addEventListener('click', () => selectCodeLine(idx));
+                btn.addEventListener('mouseenter', () => selectCodeLine(idx));
+                codeContainer.appendChild(btn);
+            });
+
+            // ==========================================
+            // 4. ВКЛАДКИ ІСТОРІЇ ТА ПРАВИЛА ДВОХ
+            // ==========================================
+            const erasData = {
+                'old-republic': {
+                    period: "5000 — 1000 ДБЯ",
+                    title: "Імперія Ситхів та Великі Галактичні Війни",
+                    summary: "У часи Старої Республіки Орден Ситхів налічував тисячі воїнів, темних лордів та ситхів-аколітів. Вони керували власною зоряною імперією зі столицею на Дромунд-Каасі та прадавньому світі Коррібан.",
+                    flaw: "Головна слабкість тієї епохи — безперервна внутрішня гризня. Слабші ситхи об'єднувалися, щоб убити сильнішого, що з кожним поколінням робило Орден слабшим перед обличчям джедаїв.",
+                    highlights: [
+                        "Битва за Коррібан та розграбування Храму Джедаїв на Корусанті",
+                        "Правління безсмертного Імператора Вішейта та Темної Ради",
+                        "Фінальна катастрофа Братства Темряви на планеті Руусан"
+                    ]
+                },
+                'rule-of-two': {
+                    period: "1000 — 32 ДБЯ",
+                    title: "Дарт Бейн і Заснування Правила Двох",
+                    summary: "Переживши знищення Братства Темряви на Руусані, Дарт Бейн дійшов висновку, що Темна Сторона подібна до отрути: чим у більшу кількість посудин її розлити, тим слабшою вона стає. Він проголосив нову доктрину.",
+                    flaw: "«Має бути лише двоє — не більше й не менше. Один, щоб втілювати могутність, і інший — щоб її прагнути». Протягом тисячоліття ситхи діяли в тіні, накопичуючи багатства, знання та політичний вплив.",
+                    highlights: [
+                        "Знищення всіх інших лордів ситхів за допомогою Думкової Бомби",
+                        "Перехід від відкритої війни до таємних маніпуляцій у Сенаті",
+                        "Дарт Плегас Мудрий та його експерименти з мідіхлоріанами"
+                    ]
+                },
+                'empire': {
+                    period: "32 ДБЯ — 4 ПБЯ",
+                    title: "Тріумф Ситхів та Галактична Імперія",
+                    summary: "Кульмінація тисячолітнього плану Дарта Бейна. Дарт Сідіус (Шив Палпатін) спровокував Війни Клонів, винищив Орден Джедаїв Наказом 66 та перетворив Республіку на Першу Галактичну Імперію.",
+                    flaw: "На вершині абсолютної влади Сідіус та його учень Дарт Вейдер правили галактикою залізним кулаком, проте самовпевненість Імператора та іскра світла у Вейдері призвели до падіння Імперії біля Ендора.",
+                    highlights: [
+                        "Виконання Наказу 66 та падіння Храму Джедаїв",
+                        "Перетворення Енакіна Скайвокера на легендарного Дарта Вейдера",
+                        "Будівництво Зірки Смерті та панування страху в галактиці"
+                    ]
+                }
+            };
+
+            const eraBox = document.getElementById('era-content-box');
+            function renderEra(eraKey) {
+                const era = erasData[eraKey];
+                eraBox.innerHTML = `
+                    <div class="flex flex-col lg:flex-row gap-8 justify-between">
+                        <div class="lg:w-2/3">
+                            <span class="inline-block font-mono text-xs px-3 py-1 rounded bg-crimson/20 text-crimson-glow border border-crimson/30 mb-3">${era.period}</span>
+                            <h3 class="font-display font-black text-2xl sm:text-3xl text-white mb-4">${era.title}</h3>
+                            <p class="text-zinc-300 leading-relaxed mb-4 text-sm sm:text-base">${era.summary}</p>
+                            <div class="p-4 rounded-xl bg-obsidian/90 border-l-4 border-crimson text-zinc-300 text-sm italic">
+                                ${era.flaw}
+                            </div>
+                        </div>
+                        <div class="lg:w-1/3 bg-obsidian rounded-xl p-5 border border-zinc-800">
+                            <div class="font-mono text-xs text-crimson-glow uppercase tracking-wider mb-4">Ключові віхи епохи:</div>
+                            <ul class="space-y-3">
+                                ${era.highlights.map(h => `
+                                    <li class="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300">
+                                        <i class="fa-solid fa-diamond text-[10px] text-crimson mt-1.5"></i>
+                                        <span>${h}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }
+            renderEra('old-republic');
+
+            document.querySelectorAll('.era-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.era-tab').forEach(t => {
+                        t.classList.remove('bg-crimson', 'text-white', 'shadow-sith');
+                        t.classList.add('bg-panel', 'text-zinc-400');
+                    });
+                    tab.classList.add('bg-crimson', 'text-white', 'shadow-sith');
+                    tab.classList.remove('bg-panel', 'text-zinc-400');
+                    renderEra(tab.dataset.era);
+                });
+            });
+
+            // ==========================================
+            // 5. КАРТКИ ЛЕГЕНДАРНИХ ЛОРДІВ СИТХІВ
+            // ==========================================
+            const sithLords = [
+                {
+                    id: 'bane',
+                    name: 'Дарт Бейн',
+                    title: 'Творець Правила Двох',
+                    category: 'legends',
+                    era: '1026 — 980 ДБЯ',
+                    weapon: 'Вигнутий світловий меч (багряний)',
+                    form: 'Форма V: Джем Со',
+                    power: 'Броня з орбалісків, хвиля Сили, бездоганна стратегія',
+                    quote: '«Рівність — це брехня. Міф, створений слабкими, щоб стримувати сильних».',
+                    bio: 'Народився шахтарем на планеті Апатрос під ім’ям Дессел. Ставши наймогутнішим ситхом свого часу, він знищив старий Орден на Руусані та заснував Правило Двох, заклавши фундамент майбутньої перемоги над джедаями.'
+                },
+                {
+                    id: 'revan',
+                    name: 'Дарт Реван',
+                    title: 'Завойовник і Блудний Лицар',
+                    category: 'legends',
+                    era: 'Стара Республіка (~3956 ДБЯ)',
+                    weapon: 'Парні мечі (багряний та фіолетовий)',
+                    form: 'Форма VI: Німан / Двомечевий бій',
+                    power: 'Геніальний тактик, баланс Світла і Темряви, Бойова медитація',
+                    quote: '«Рятівник, завойовник, герой, лиходій. Ти є всім і нічим одночасно».',
+                    bio: 'Колишній герой джедаїв, який врятував Республіку у Мандалорських війнах, але за межами відомих систем відкрив Імперію Ситхів і повернувся як Темний Лорд, ледь не підкоривши всю галактику.'
+                },
+                {
+                    id: 'nihilus',
+                    name: 'Дарт Нігілус',
+                    title: 'Володар Голоду',
+                    category: 'legends',
+                    era: 'Стара Республіка (~3951 ДБЯ)',
+                    weapon: 'Одноклинковий багряний меч',
+                    form: 'Нестандартний агресивний стиль',
+                    power: 'Поглинання життєвої сили цілих планет (Катар)',
+                    quote: '[Мова стародавніх ситхів, що викликає фізичний біль у живих істот]',
+                    bio: 'Переживши активацію Генератора Тіньової Маси на Малакорі V, він втратив фізичну оболонку. Його дух укладений у масці та мантії, а єдина мета його існування — втамувати нескінченний голод за рахунок Сили живих світів.'
+                },
+                {
+                    id: 'sidious',
+                    name: 'Дарт Сідіус',
+                    title: 'Імператор Галактики',
+                    category: 'skywalker',
+                    era: '84 ДБЯ — 35 ПБЯ',
+                    weapon: 'Два мечі з електруму (багряні)',
+                    form: 'Майстер усіх семи форм бою',
+                    power: 'Блискавки Сили, бурі гіперпростору, абсолютна маніпуляція',
+                    quote: '«Абсолютна влада! Безмежна могутність!»',
+                    bio: 'Шив Палпатін з Набу — найуспішніший Лорд Ситхів в історії. Він обдурив усю Раду Джедаїв, розв’язав галактичну війну та став одноосібним правителем Галактичної Імперії.'
+                },
+                {
+                    id: 'vader',
+                    name: 'Дарт Вейдер',
+                    title: 'Обраний Темної Сторони',
+                    category: 'skywalker',
+                    era: '41 ДБЯ — 4 ПБЯ',
+                    weapon: 'Важкий багряний меч ситха',
+                    form: 'Гібридна Форма V: Джем Со',
+                    power: 'Неймовірна фізична міць, телекінез, задушення Силою',
+                    quote: '«Я знаходжу вашу нестачу віри тривожною».',
+                    bio: 'Колишній лицар-джедай Енакін Скайвокер, який піддався страху втрати коханої та став правою рукою Імператора. Уособлення невідворотного жаху для вцілілих джедаїв та повстанців.'
+                },
+                {
+                    id: 'maul',
+                    name: 'Дарт Мол',
+                    title: 'Клинок Темряви з Датоміра',
+                    category: 'skywalker',
+                    era: '54 — 2 ДБЯ',
+                    weapon: 'Двосторонній світловий посох',
+                    form: 'Форма VII: Джуйо / Терас Касі',
+                    power: 'Акробатична досконалість, виживання через чисту ненависть',
+                    quote: '«Нарешті ми відкриємо себе джедаям. Нарешті ми звершимо помсту».',
+                    bio: 'Забрак із Датоміра, вихований Дартом Сідіусом як жива зброя. Навіть після того, як був розрубаний навпіл на Набу, він вижив завдяки ненависті до Обі-Вана Кенобі та очолив кримінальний синдикат Тіньовий Колектив.'
+                }
+            ];
+
+            const lordsGrid = document.getElementById('lords-grid');
+            const lordModal = document.getElementById('lord-modal');
+            const modalBody = document.getElementById('modal-body');
+
+            function openLordModal(lord) {
+                modalBody.innerHTML = `
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-crimson/20 text-crimson-glow border border-crimson/40">${lord.era}</span>
+                        <span class="font-mono text-xs text-zinc-400 uppercase">${lord.title}</span>
+                    </div>
+                    <h3 class="font-display font-black text-3xl sm:text-4xl text-white uppercase mb-4 text-glow">${lord.name}</h3>
+                    <p class="text-zinc-300 leading-relaxed text-sm sm:text-base mb-6">${lord.bio}</p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                        <div class="p-4 rounded-xl bg-obsidian border border-zinc-800">
+                            <div class="text-xs font-mono text-zinc-500 uppercase mb-1">Зброя Ситха</div>
+                            <div class="text-sm font-semibold text-white">${lord.weapon}</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-obsidian border border-zinc-800">
+                            <div class="text-xs font-mono text-zinc-500 uppercase mb-1">Стиль фехтування</div>
+                            <div class="text-sm font-semibold text-white">${lord.form}</div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-obsidian border border-zinc-800 mb-6">
+                        <div class="text-xs font-mono text-zinc-500 uppercase mb-1">Унікальні здібності</div>
+                        <div class="text-sm text-crimson-glow font-medium">${lord.power}</div>
+                    </div>
+
+                    <blockquote class="p-4 rounded-xl bg-crimson/10 border-l-4 border-crimson italic text-zinc-200 text-sm">
+                        ${lord.quote}
+                    </blockquote>
+                `;
+                lordModal.classList.remove('hidden');
+                lordModal.classList.add('flex');
+            }
+
+            document.getElementById('close-modal-btn').addEventListener('click', () => {
+                lordModal.classList.add('hidden');
+                lordModal.classList.remove('flex');
+            });
+
+            lordModal.addEventListener('click', (e) => {
+                if (e.target === lordModal) {
+                    lordModal.classList.add('hidden');
+                    lordModal.classList.remove('flex');
+                }
+            });
+
+            function renderLords(filter = 'all') {
+                lordsGrid.innerHTML = '';
+                const filtered = filter === 'all' ? sithLords : sithLords.filter(l => l.category === filter);
+                
+                filtered.forEach(lord => {
+                    const card = document.createElement('div');
+                    card.className = 'group rounded-2xl bg-panel border border-zinc-800 hover:border-crimson p-6 transition-all duration-300 hover:shadow-sith flex flex-col justify-between cursor-pointer';
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-[11px] uppercase tracking-wider text-crimson-glow">${lord.era}</span>
+                                <i class="fa-solid fa-khanda text-zinc-600 group-hover:text-crimson-glow transition-colors"></i>
+                            </div>
+                            <h3 class="font-display font-black text-2xl text-white group-hover:text-crimson-glow transition-colors uppercase">${lord.name}</h3>
+                            <div class="text-xs font-mono text-zinc-400 mb-4">${lord.title}</div>
+                            <p class="text-sm text-zinc-400 line-clamp-3 mb-6 leading-relaxed">${lord.bio}</p>
+                        </div>
+                        <div class="pt-4 border-t border-zinc-800/80 flex items-center justify-between">
+                            <span class="text-xs font-mono text-zinc-500">${lord.form.split(':')[0]}</span>
+                            <span class="text-xs font-display font-bold uppercase tracking-wider text-crimson-glow group-hover:translate-x-1 transition-transform">
+                                Досьє <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </span>
+                        </div>
+                    `;
+                    card.addEventListener('click', () => openLordModal(lord));
+                    lordsGrid.appendChild(card);
+                });
+            }
+            renderLords();
+
+            document.querySelectorAll('.lord-filter').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.lord-filter').forEach(b => {
+                        b.classList.remove('bg-crimson', 'text-white', 'border-crimson');
+                        b.classList.add('bg-panel', 'text-zinc-400', 'border-zinc-800');
+                    });
+                    btn.classList.add('bg-crimson', 'text-white', 'border-crimson');
+                    btn.classList.remove('bg-panel', 'text-zinc-400', 'border-zinc-800');
+                    renderLords(btn.dataset.filter);
+                });
+            });
+
+            // ==========================================
+            // 6. КУЗНЯ СВІТЛОВОГО МЕЧА + WEB AUDIO ЗВУК
+            // ==========================================
+            const crystals = {
+                bleeding: {
+                    color: '#ff1e42',
+                    shadow: '0 0 25px #ff1e42, 0 0 55px #dc143c, 0 0 90px #99001c',
+                    freq: '412.8 ТГц',
+                    aggression: '92%',
+                    stability: '98%',
+                    temp: '24 000 K',
+                    baseHz: 75
+                },
+                synthetic: {
+                    color: '#ff002b',
+                    shadow: '0 0 30px #ff002b, 0 0 65px #b8001f, 0 0 100px #700013',
+                    freq: '485.4 ТГц',
+                    aggression: '99%',
+                    stability: '91%',
+                    temp: '28 500 K',
+                    baseHz: 92
+                },
+                unstable: {
+                    color: '#ff4500',
+                    shadow: '0 0 25px #ff4500, 0 0 55px #dc143c, 0 0 85px #ff2a00',
+                    freq: '398.1 ТГц',
+                    aggression: '100%',
+                    stability: '64%',
+                    temp: '31 200 K',
+                    baseHz: 62
+                }
+            };
+
+            let currentCrystal = 'bleeding';
+            let isIgnited = false;
+            let audioCtx = null;
+            let humOsc = null;
+            let humGain = null;
+
+            const saberBlade = document.getElementById('saber-blade');
+            const igniteBtn = document.getElementById('ignite-btn');
+            const igniteBtnText = document.getElementById('ignite-btn-text');
+            const statusText = document.getElementById('saber-status-text');
+            const freqBadge = document.getElementById('crystal-freq-badge');
+            const waveVisualizer = document.getElementById('wave-visualizer');
+
+            // Створюємо смужки аудіо-візуалізатора
+            const waveBars = [];
+            for (let i = 0; i < 24; i++) {
+                const bar = document.createElement('div');
+                bar.className = 'w-1.5 bg-crimson/40 rounded-full transition-all duration-100';
+                bar.style.height = '4px';
+                waveVisualizer.appendChild(bar);
+                waveBars.push(bar);
+            }
+
+            let waveInterval = null;
+            function startWaveAnimation() {
+                waveInterval = setInterval(() => {
+                    waveBars.forEach(bar => {
+                        const h = isIgnited ? Math.floor(Math.random() * 28) + 6 : 4;
+                        bar.style.height = `${h}px`;
+                        bar.style.backgroundColor = isIgnited ? crystals[currentCrystal].color : 'rgba(220,20,60,0.3)';
+                    });
+                }, 90);
+            }
+            startWaveAnimation();
+
+            // Синтезатор звуку світлового меча (Web Audio API без зовнішніх файлів)
+            function playSaberSound(turnOn) {
+                try {
+                    if (!audioCtx) {
+                        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    }
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+
+                    if (turnOn) {
+                        // Звук активації (свіш вгору)
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(55, audioCtx.currentTime);
+                        osc.frequency.exponentialRampToValueAtTime(190, audioCtx.currentTime + 0.25);
+                        osc.frequency.exponentialRampToValueAtTime(crystals[currentCrystal].baseHz, audioCtx.currentTime + 0.45);
+                        
+                        gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+                        gain.gain.linearRampToValueAtTime(0.16, audioCtx.currentTime + 0.15);
+                        gain.gain.linearRampToValueAtTime(0.06, audioCtx.currentTime + 0.45);
+
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start();
+                        osc.stop(audioCtx.currentTime + 0.46);
+
+                        // Постійний гул меча
+                        humOsc = audioCtx.createOscillator();
+                        humGain = audioCtx.createGain();
+                        humOsc.type = 'sawtooth';
+                        humOsc.frequency.setValueAtTime(crystals[currentCrystal].baseHz, audioCtx.currentTime);
+                        
+                        // Фільтр низьких частот для глибокого басу
+                        const filter = audioCtx.createBiquadFilter();
+                        filter.type = 'lowpass';
+                        filter.frequency.setValueAtTime(220, audioCtx.currentTime);
+
+                        humGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                        humGain.gain.linearRampToValueAtTime(0.07, audioCtx.currentTime + 0.4);
+
+                        humOsc.connect(filter);
+                        filter.connect(humGain);
+                        humGain.connect(audioCtx.destination);
+                        humOsc.start();
+                    } else {
+                        // Вимкнення гулу
+                        if (humOsc && humGain) {
+                            humGain.gain.linearRampToValueAtTime(0.0001, audioCtx.currentTime + 0.25);
+                            humOsc.stop(audioCtx.currentTime + 0.26);
+                            humOsc = null;
+                        }
+                    }
+                } catch (e) {
+                    // Ігноруємо помилки аудіо, якщо браузер блокує автовідтворення
+                }
+            }
+
+            function updateSaberVisuals() {
+                const c = crystals[currentCrystal];
+                document.getElementById('stat-aggression').textContent = c.aggression;
+                document.getElementById('stat-stability').textContent = c.stability;
+                document.getElementById('stat-temp').textContent = c.temp;
+
+                if (isIgnited) {
+                    saberBlade.style.width = '100%';
+                    saberBlade.style.boxShadow = c.shadow;
+                    saberBlade.classList.add('saber-ignited');
+                    statusText.textContent = 'АКТИВОВАНО';
+                    statusText.className = 'text-crimson-glow';
+                    freqBadge.textContent = `Частота: ${c.freq}`;
+                    igniteBtnText.textContent = 'Вимкнути Меч';
+                    if (humOsc && audioCtx) {
+                        humOsc.frequency.setTargetAtTime(c.baseHz, audioCtx.currentTime, 0.1);
+                    }
+                } else {
+                    saberBlade.style.width = '0%';
+                    saberBlade.style.boxShadow = 'none';
+                    saberBlade.classList.remove('saber-ignited');
+                    statusText.textContent = 'ВИМКНЕНО';
+                    statusText.className = 'text-zinc-400';
+                    freqBadge.textContent = 'Частота: 0.0 ТГц';
+                    igniteBtnText.textContent = 'Активувати Меч';
+                }
+            }
+
+            igniteBtn.addEventListener('click', () => {
+                isIgnited = !isIgnited;
+                playSaberSound(isIgnited);
+                updateSaberVisuals();
+            });
+
+            document.querySelectorAll('.crystal-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.crystal-btn').forEach(b => {
+                        b.classList.remove('bg-crimson/15', 'border-2', 'border-crimson');
+                        b.classList.add('bg-obsidian', 'border', 'border-zinc-800');
+                    });
+                    btn.classList.add('bg-crimson/15', 'border-2', 'border-crimson');
+                    btn.classList.remove('bg-obsidian', 'border', 'border-zinc-800');
+                    currentCrystal = btn.dataset.crystal;
+                    updateSaberVisuals();
+                });
+            });
+        });
+    </script>
+</body>
+</html>
